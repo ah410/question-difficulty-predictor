@@ -1,3 +1,8 @@
-myenv/
-dataset/
-__pycache__
+python/myenv/
+python/dataset/
+python/__pycache__/
+python/randomforestregression/__pycache__/
+
+java/target/
+java/.vscode
+java/RandomForestRegressor.model
