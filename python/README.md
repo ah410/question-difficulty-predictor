@@ -1,4 +1,4 @@
-# Student Question Difficulty Readiness Prediction
+# Student Question Difficulty Readiness Prediction (Python)
 
 This project predicts a student's readiness to be given harder questions based on
 historical quiz performance, using a Random Forest Regression model. The model is
@@ -9,6 +9,11 @@ since the student was last active.
 Two regressor implementations are included side by side for comparison: scikit-learn's
 `RandomForestRegressor`, and a from-scratch implementation (`randomforestregression/`)
 built to understand the algorithm internals.
+
+This was the original prototype, later ported to Java (see
+[`../java/README.md`](../java/README.md)) to integrate into
+[Zalk](https://github.com/kxs-codes/Learning-Enhancement-System), a capstone
+project with a Spring Boot backend.
 
 ## Project Structure
 
@@ -32,7 +37,7 @@ built to understand the algorithm internals.
 1. Clone this repository:
    ```bash
    git clone https://github.com/ah410/question-difficulty-predictor.git
-   cd question-difficulty-predictor
+   cd question-difficulty-predictor/python
    ```
 2. Install dependencies:
    ```bash
