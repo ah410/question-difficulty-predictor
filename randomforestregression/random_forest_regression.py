@@ -1,6 +1,6 @@
 import random
 
-from tree_node import TreeNode
+from randomforestregression.tree_node import TreeNode
 
 
 class RandomForestRegressor2:
