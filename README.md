@@ -55,6 +55,42 @@ supplying your own data first. If you use the cross-validation option (menu
 option 3), also create a `dataset/model_accuracy/` directory, since the R² plot
 is saved there.
 
+### About the sample data
+
+The included CSVs are synthetic, not real student records. Each row's
+`readinessScore` is generated from a weighted combination of the other columns
+rather than pure randomness, so the model has an actual signal to learn from
+and predictions come out looking realistic:
+
+```
+signal = 0.35 * (correctLast3 / 3)
+       + 0.25 * confidence
+       + 0.25 * quizScore
+       + 0.10 * min(sessions / 30, 1)
+       - 0.05 * min(avgTime / 120, 1)
+
+readinessScore = clip(signal + gaussian_noise(mean=0, stdev=0.05), 0, 1)
+```
+
+Reasoning behind the weights:
+- `correctLast3` gets the largest weight (0.35) since recent correctness is the
+  most direct signal of current mastery.
+- `confidence` and `quizScore` are weighted equally (0.25 each): both reflect
+  overall competence, one self-reported and one measured, so neither should
+  dominate the other.
+- `sessions` gets a small positive weight (0.10, capped at 30) since more
+  practice implies more exposure, but it's a weaker proxy than actual
+  performance.
+- `avgTime` gets a small negative weight (-0.05, capped at 120 seconds) since
+  taking longer per question can indicate struggling, though it's a noisier
+  signal than the others.
+- Gaussian noise (stdev 0.05) is added so the relationship isn't perfectly
+  linear and recoverable, closer to how real-world data behaves.
+
+`timeSpent` and `numberQuestionsAnswered` are derived from `sessions` (plausible
+session lengths and question counts) but aren't part of the formula, since
+`model.py` drops both as features before training anyway.
+
 ## Usage
 
 Running `python main.py` presents a menu:
